@@ -24,8 +24,15 @@ def run(pulls, repo, branch):
     return r.returncode, r.stdout.strip()
 
 
-def pr(n, owner, ref, state="open"):
-    return {"number": n, "state": state, "head": {"ref": ref, "repo": {"full_name": f"{owner}/left-to-solve-biology"}}}
+def pr(n, owner, ref, state="open", user=None, base="main"):
+    return {"number": n, "state": state, "user": {"login": user or owner}, "base": {"ref": base},
+            "head": {"ref": ref, "repo": {"full_name": f"{owner}/left-to-solve-biology"}}}
+
+
+def runb(pulls, repo, branch, base="main"):
+    r = subprocess.run([sys.executable, "-I", os.path.join(ROOT, "tools", "biology_pr_of_run.py"), "--repo", repo, "--branch", branch,
+                        "--base", base], input=json.dumps(pulls), capture_output=True, text=True)
+    return r.returncode, r.stdout.strip()
 
 
 victim, copy = pr(12, "alice", "proof-x"), pr(13, "mallory", "proof-x")
@@ -38,10 +45,17 @@ ok(run([victim, pr(14, "alice", "proof-x")], "alice/left-to-solve-biology", "pro
 ok(run("not json", "alice/left-to-solve-biology", "proof-x") == (0, ""), "an unreadable answer: nothing")
 ok(run({"message": "Not Found"}, "alice/left-to-solve-biology", "proof-x") == (0, ""), "an API error object: nothing")
 ok(run([victim], "", "proof-x") == (0, ""), "no head repository: nothing")
+hijack = pr(16, "alice", "proof-x", user="mallory")  # mallory opens a second pull request from alice's own branch
+ok(runb([victim, hijack], "alice/left-to-solve-biology", "proof-x") == (0, "12"), "a copier's pull request from the victim's branch: the owner's wins")
+ok(runb([victim, pr(17, "alice", "proof-x", user="mallory", base="desk-index")], "alice/left-to-solve-biology", "proof-x") == (0, "12"),
+   "a pull request against another base branch is ignored with --base")
+ok(runb([pr(12, "alice", "proof-x", user="mallory"), pr(16, "alice", "proof-x", user="bob")], "alice/left-to-solve-biology", "proof-x") == (0, ""),
+   "several, none by the fork owner: nothing")
+ok(run([victim, None, 7], "alice/left-to-solve-biology", "proof-x") == (0, "12"), "junk entries in the listing are skipped")
 wf = open(os.path.join(ROOT, ".github", "workflows", "automerge.yml"), encoding="utf-8").read()
 ok("tools/biology_pr_of_run.py --repo \"$HEAD_REPO\" --branch \"$HEAD_BRANCH\"" in wf and "select(.state == \"open\")" not in wf,
    "automerge.yml uses it, with the run's head repository and branch")
-ok('-f head="${HEAD_REPO%%/*}:$HEAD_BRANCH"' in wf and wf.index('-f head=') < wf.index('commits/$SHA/pulls'),
+ok('-f base=main -f head="${HEAD_REPO%%/*}:$HEAD_BRANCH"' in wf and wf.count('--base main < pulls.json') == 2 and wf.index('-f head=') < wf.index('commits/$SHA/pulls'),
    "automerge.yml asks for the fork's pull request by head first (commits/<sha>/pulls is [] for a fork's commit)")
 ok(run([victim, copy, pr(15, "alice", "proof-y")], "alice/left-to-solve-biology", "proof-x") == (0, "12"),
    "a head listing with other branches still gives only the run's own branch")
