@@ -79,7 +79,7 @@ ok(rc == 1 and out.startswith("not contained"), "EXAMPLE output outside the clai
 NOTARGET = {k: v for k, v in problem("hodgkin-huxley-fold-of-cycles").items() if k != "target"}
 rc, out = cli({"interval": ["6.26", "6.27"]}, '["6.2603", "6.2604"]', NOTARGET)
 ok(rc == 3 and "needs review" in out, "EXAMPLE certified problem without target: exit 3 (needs_review), not reproducible")
-rc, out = cli({"interval": ["6.26", "6.27"]}, '["6.2603", "6.2604"]', problem("transposition-diameter-s18"))
+rc, out = cli({"interval": ["6.26", "6.27"]}, '["6.2603", "6.2604"]', problem("competitive-lv3-limit-cycles"))
 ok(rc == 3, "EXAMPLE another problem without target: exit 3")
 
 # --- a reproducible-contract claim is not affected by the problem file

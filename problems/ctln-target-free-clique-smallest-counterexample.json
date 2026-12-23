@@ -18,5 +18,15 @@
   "verify_note": "The submission is a digraph, rational ε and δ in the legal range, θ = 1 and a support σ. The checker solves (I − W_σσ) x_σ = θ·1 exactly over the rationals and checks x_σ > 0 and the strict off-support inequalities. It then forms the characteristic polynomial of −I + W_σσ over the rationals and certifies Hurwitz stability with exact Routh–Hurwitz/Liénard–Chipart determinants. Finally it checks that σ is not a target-free clique. Non-existence for n = 5 (Lean, or a certified exhaustive argument over the 5-vertex digraphs with a parameter-space cell decomposition) is the harder direction.",
   "quantity": "Minimal number of neurons of a counterexample: known ≤ 6, ≥ 5 (supports of size ≤ 4 are proven). Separate yes/no target at (ε,δ)=(1/4,1/2).",
   "proposer": "GuillaumeBAUD-coder",
-  "plain_statement": "Find the smallest network of model neurons that breaks the target-free clique rule about where stable activity patterns can sit: one with 6 neurons is known, is there one with 5?"
+  "plain_statement": "Find the smallest network of model neurons that breaks the target-free clique rule about where stable activity patterns can sit: one with 6 neurons is known, is there one with 5?",
+  "target": {
+    "known": [
+      "5",
+      "6"
+    ],
+    "beat": {
+      "lower": "5",
+      "upper": "6"
+    }
+  }
 }

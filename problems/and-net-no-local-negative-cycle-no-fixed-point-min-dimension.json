@@ -16,5 +16,15 @@
   "verify_note": "Upper bound: the submission is the pair (P_i, N_i) for i ≤ n. The checker verifies f(x) ≠ x for all 2^n states. For each x it builds the signed local graph G(f)(x) and checks that it has no negative cycle: in every strongly connected component, a two-colouring with the arc-sign constraints must be consistent. That is O(2^n n^2) work, trivial for n ≤ 11. Lower bound: an exhaustive enumeration of and-nets up to isomorphism (signed digraphs on n vertices; loops allowed with fixed sign), with pruning lemmas proved in Lean or re-checked; or a SAT/UNSAT encoding with a DRAT/LRAT proof re-checked by cake_lpr within the time limit; or a Lean proof.",
   "quantity": "d_∧ ∈ [6,12]; improve the upper bound 12 by an explicit and-net, or the lower bound 6 by an exhaustive certificate.",
   "proposer": "GuillaumeBAUD-coder",
-  "plain_statement": "Find the smallest on/off gene network of a simple kind (an and-net) that never settles to a fixed state although it has no local negative feedback loop; the answer is known to be between 6 and 12 genes."
+  "plain_statement": "Find the smallest on/off gene network of a simple kind (an and-net) that never settles to a fixed state although it has no local negative feedback loop; the answer is known to be between 6 and 12 genes.",
+  "target": {
+    "known": [
+      "6",
+      "12"
+    ],
+    "beat": {
+      "lower": "6",
+      "upper": "12"
+    }
+  }
 }
