@@ -41,6 +41,10 @@ ok(run([victim], "", "proof-x") == (0, ""), "no head repository: nothing")
 wf = open(os.path.join(ROOT, ".github", "workflows", "automerge.yml"), encoding="utf-8").read()
 ok("tools/biology_pr_of_run.py --repo \"$HEAD_REPO\" --branch \"$HEAD_BRANCH\"" in wf and "select(.state == \"open\")" not in wf,
    "automerge.yml uses it, with the run's head repository and branch")
+ok('-f head="${HEAD_REPO%%/*}:$HEAD_BRANCH"' in wf and wf.index('-f head=') < wf.index('commits/$SHA/pulls'),
+   "automerge.yml asks for the fork's pull request by head first (commits/<sha>/pulls is [] for a fork's commit)")
+ok(run([victim, copy, pr(15, "alice", "proof-y")], "alice/left-to-solve-biology", "proof-x") == (0, "12"),
+   "a head listing with other branches still gives only the run's own branch")
 ok("HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}" in wf, "the branch reaches the script through the environment only")
 
 print()

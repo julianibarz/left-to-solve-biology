@@ -68,8 +68,14 @@ jobs:
           if [ -z "$N" ]; then
             # the open pull request from the run's own fork and branch, not any pull request carrying the same commit
             # (tools/biology_pr_of_run.py: a copier's second pull request on that commit must not block the first)
-            gh api "repos/$REPO/commits/$SHA/pulls" > pulls.json
+            # Asked by head (<fork owner>:<branch>): commits/<sha>/pulls answers [] for a commit that is only on a fork,
+            # which left every fork's pull request unfound ("no single open pull request") from Dec 11 on.
+            gh api -X GET "repos/$REPO/pulls" -f state=open -f per_page=100 -f head="${HEAD_REPO%%/*}:$HEAD_BRANCH" > pulls.json || echo '[]' > pulls.json
             N=$(python3 -I tools/biology_pr_of_run.py --repo "$HEAD_REPO" --branch "$HEAD_BRANCH" < pulls.json)
+            if [ -z "$N" ]; then
+              gh api "repos/$REPO/commits/$SHA/pulls" > pulls.json
+              N=$(python3 -I tools/biology_pr_of_run.py --repo "$HEAD_REPO" --branch "$HEAD_BRANCH" < pulls.json)
+            fi
           fi
           [ -n "$N" ] || { echo "no single open pull request for $SHA: nothing to do"; exit 0; }
           echo "$N" > pr_number.txt
