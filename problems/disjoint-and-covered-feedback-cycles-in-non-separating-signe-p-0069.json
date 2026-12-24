@@ -1,0 +1,24 @@
+{
+  "id": "disjoint-and-covered-feedback-cycles-in-non-separating-signe-p-0069",
+  "title": "Disjoint and covered feedback cycles in non-separating signed digraphs (Richard–Tonello Conjecture 1)",
+  "statement": "A Boolean network is f:{0,1}^n->{0,1}^n under asynchronous update. An attractor is a terminal SCC of the asynchronous state graph; [A] is its smallest enclosing subcube. Dynamics are non-separating if two distinct attractors A,B satisfy [A]∩[B]≠∅. Signed interaction graph: arc j->i sign + (resp -) if f_i increasing (resp decreasing) in x_j somewhere; both arcs may be present. A signed digraph is non-separating if some Boolean network with exactly that graph has non-separating dynamics. Cycle sign = product of arc signs, simple directed cycles.\n\nLet G be a non-separating signed digraph. Prove or refute both: (a) G contains vertex-disjoint positive cycle C+ and negative cycle C−. (b) G contains a positive cycle every vertex of which belongs to some negative cycle. Either part refutable independently by explicit non-separating digraph with realizing network.",
+  "why_open": "Explicit conjecture, §7. Known weaker conditions: some positive/negative cycles intersect; positive feedback vertex number ≥2. Stronger assertions remain conjectural; no resolution located Dec 2026. Cheap exact cycle checkers make counterexample search concrete. Restricted-class counterexamples refute; restricted exclusions don't prove.",
+  "references": [
+    "https://arxiv.org/abs/2206.11651",
+    "https://arxiv.org/abs/2410.03976"
+  ],
+  "fields": [
+    "Gene Regulatory Networks",
+    "Dynamical Systems",
+    "Combinatorics"
+  ],
+  "verify": "certified",
+  "verify_note": "For a refutation of (a) or (b): an explicit signed digraph with a Boolean network having exactly that interaction graph and non-separating asynchronous dynamics; run.py recomputes the graph, the attractors and their subcubes, enumerates the cycles and shows that the claimed cycles do not exist. For a proof: a Lean proof of (a) or (b); each part is a separate result.",
+  "quantity": "Yes/no for each of the parts (a) and (b); for a no, the explicit signed digraph with its Boolean network. Partial: the largest $n_0$ for which all signed digraphs on $n\\le n_0$ vertices are certified.",
+  "authors": [
+    "Adrien Richard",
+    "Elisa Tonello"
+  ],
+  "proposer": "GuillaumeBAUD-coder",
+  "plain_statement": "Decide whether gene networks whose long-term behaviours overlap must contain two specific kinds of feedback loop."
+}

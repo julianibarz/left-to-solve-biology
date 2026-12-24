@@ -1,0 +1,23 @@
+{
+  "id": "global-asymptotic-stability-of-strictly-saturated-equilibria-p-0053",
+  "title": "Global asymptotic stability of strictly saturated equilibria in the multi-epitope persistent virus–CTL immune network (Browne–Smith Conjecture 1)",
+  "statement": "Fix integers $m, n \\ge 1$ representing $m$ viral strains and $n$ cytotoxic T-lymphocyte (CTL) immune effector variants. Let $\\mathcal{R}_i, \\gamma_i > 0$ ($i \\in \\{1,\\dots,m\\}$), $\\sigma_j, \\rho_j > 0$ ($j \\in \\{1,\\dots,n\\}$), and $A = (a_{ij}) \\in \\mathbb{R}_{\\ge 0}^{m \\times n}$. Consider the $(1 + m + n)$-dimensional ODE system on $\\mathbb{R}_{\\ge 0}^{1+m+n}$ (System (2) of Browne & Smith, 2018):\n$$\\dot{x} = 1 - x - x \\sum_{i=1}^{m} \\mathcal{R}_i y_i, \\qquad \\dot{y}_i = \\gamma_i y_i \\left(\\mathcal{R}_i x - 1 - \\sum_{j=1}^{n} a_{ij} Z_j\\right), \\qquad \\dot{Z}_j = \\frac{\\sigma_j}{\\rho_j} Z_j \\left(\\sum_{i=1}^{m} a_{ij} y_i - \\rho_j\\right).$$\nFor a nonnegative equilibrium $\\mathcal{E}^* = (x^*, y^*, Z^*) \\in \\mathbb{R}_{\\ge 0}^{1+m+n}$, define its persistent supports $\\Omega_y := \\{i : y_i^* > 0\\}$, $\\Omega_z := \\{j : Z_j^* > 0\\}$, epitope sets $\\Lambda_i := \\{j : a_{ij} > 0\\}$, and positivity class $\\Gamma_{\\Omega} := \\{(x, y, Z) \\in \\mathbb{R}_{\\ge 0}^{1+m+n} \\mid (y_i > 0 \\iff i \\in \\Omega_y) \\wedge (Z_j > 0 \\iff j \\in \\Omega_z)\\}$. Assume:\n1. *(Uniqueness in $\\Gamma_{\\Omega}$)* $\\mathcal{E}^*$ is the unique nonnegative equilibrium in $\\Gamma_{\\Omega}$ (equivalently $\\ker((A')^T) \\cap (\\vec{\\mathcal{R}}')^\\perp = \\{0\\}$ and $\\ker(A') = \\{0\\}$ by Proposition 3).\n2. *(Strict saturation, Eq. (11))* $\\mathcal{R}_i x^* - 1 - \\sum_{j \\in \\Omega_z} a_{ij} Z_j^* < 0$ for all $i \\notin \\Omega_y$, and $\\sum_{i \\in \\Omega_y} a_{ij} y_i^* - \\rho_j < 0$ for all $j \\notin \\Omega_z$.\n\n**Conjecture 1 (Browne & Smith, 2018):** Prove that every such equilibrium $\\mathcal{E}^*$ is **globally asymptotically stable** for all positive initial conditions $(x(0), y(0), Z(0)) \\in \\mathbb{R}_{>0}^{1+m+n}$, regardless of $|\\{i \\in \\Omega_y : \\Lambda_i \\cap \\Omega_z \\neq \\emptyset\\}|$; otherwise exhibit an admissible counterexample whose forward trajectory in $\\mathbb{R}_{>0}^{1+m+n}$ fails Lyapunov stability or does not converge to $\\mathcal{E}^*$.\n\n**Why it matters.** Persistent multi-epitope viruses such as CMV, EBV, and HIV drive lifelong antigen stimulation, oligoclonal CTL \"memory inflation,\" and accelerated T-cell immunosenescence—key extrinsic drivers of immune aging and shortened healthspan. Resolving whether unique strictly saturated virus–CTL equilibria globally attract all positive immune states or admit sustained oscillations for $\\ge 3$ immune-targeted strains determines when chronic host–pathogen homeostasis is unconditionally stable.",
+  "why_open": "In Browne & Smith (J. Math. Biol. 77: 1833–1870, 2018; arXiv:1705.01188v2), Theorem 3.1 uses a Goh–Volterra Lyapunov function $W$ and LaSalle invariance to prove GAS whenever $|\\{i \\in \\Omega_y : \\Lambda_i \\cap \\Omega_z \\neq \\emptyset\\}| \\le 2$. For $\\ge 3$ immune-targeted persistent strains, LaSalle's principle restricts $\\omega$-limit sets only to the conservative Lotka–Volterra subsystem constrained by $\\sum_{i \\in \\Omega_y} \\mathcal{R}_i y_i = \\text{const}$, where periodic or quasi-periodic orbits have not been ruled out. (Note: the printed text of Conjecture 1 in Section 3 contains a cross-reference typo citing (10) instead of the saturation inequalities (11) used in Theorem 3.1.) Follow-up work (including Browne & Yahia, J. Math. Biol. 86, 9, 2023) and citation checks through 2026 confirm Conjecture 1 remains open.",
+  "references": [
+    "https://doi.org/10.1007/s00285-018-1224-z",
+    "https://arxiv.org/abs/1705.01188",
+    "https://doi.org/10.1007/s00285-022-01843-y"
+  ],
+  "fields": [
+    "Diseases & Epidemiology",
+    "Dynamical Systems"
+  ],
+  "verify": "lean",
+  "verify_note": "A complete Lean 4 proof of the statement or of its negation. A proof covers all m, n >= 1 and all parameters satisfying assumptions 1 and 2. A disproof gives explicit rational parameters, an equilibrium satisfying both assumptions and a positive initial state whose trajectory is proved not to converge to it. The case of exactly three immune-targeted strains is partial progress.",
+  "authors": [
+    "Cameron J. Browne",
+    "Hal L. Smith"
+  ],
+  "proposer": "GuillaumeBAUD-coder",
+  "plain_statement": "Decide whether, in a model of a persistent virus facing many immune cell types, the steady state always attracts every solution."
+}

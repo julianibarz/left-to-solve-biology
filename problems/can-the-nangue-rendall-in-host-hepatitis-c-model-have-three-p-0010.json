@@ -1,0 +1,25 @@
+{
+  "id": "can-the-nangue-rendall-in-host-hepatitis-c-model-have-three-p-0010",
+  "title": "Can the Nangue–Rendall in-host hepatitis C model have three positive steady states when R0 > 1?",
+  "statement": "**System.** Let $s,r_T,r_I,T_{\\max},d,b,\\delta,c,k>0$. Here $k=\\rho R^*$ is the constant viral production rate per infected hepatocyte: $R^*$ is the steady value of the closed intracellular RNA subsystem of the full five-variable model of Nangue et al. Consider, on $T>0$, $I\\ge0$, $V\\ge0$,\n\n$$\\dot T=s+r_TT\\Big(1-\\frac{T+I}{T_{\\max}}\\Big)-dT-\\frac{bTV}{T+I},$$\n$$\\dot I=r_II\\Big(1-\\frac{T+I}{T_{\\max}}\\Big)+\\frac{bTV}{T+I}-\\delta I,$$\n$$\\dot V=kI-cV-\\frac{bTV}{T+I}.$$\n\n$T$ = uninfected hepatocytes, $I$ = infected hepatocytes, $V$ = virus. Let $p_0=\\frac{T_{\\max}}{2r_T}\\big[(r_T-d)+\\sqrt{(r_T-d)^2+4sr_T/T_{\\max}}\\big]$, so that the infection-free steady state is $(p_0,0,0)$. Assume $\\delta>r_I(1-p_0/T_{\\max})$ and set\n$$R_0=\\frac{bk}{(b+c)\\,\\big(\\delta-r_I(1-p_0/T_{\\max})\\big)}.$$\n(These are eqs. (48)–(50) and the $R_0$ of Nangue–Rendall, arXiv:2505.12352, Section 5, with $\\rho R^*$ written as $k$.)\n\n**Question.** Do there exist positive parameters with $R_0>1$ for which the system has (exactly) three positive steady states? Equivalently, is the positive steady state unique whenever $R_0>1$?\n\n**What settles it.** \"Yes\": a certified computation, i.e. explicit rational parameters with $R_0>1$ and three certified, isolated positive solutions of the steady-state equations (e.g. three sign changes of the steady-state cubic located in exact arithmetic, each root giving a positive $(T,I,V)$). \"No\": a proof (Lean) that for $R_0>1$ there is exactly one positive steady state. **Measurable outcome:** the number of chronic-infection steady states, i.e. whether the model can show bistability between two chronic infection levels.",
+  "why_open": "Nangue & Rendall, \"Phenomenology of an in-host model of hepatitis C\" (Qual. Theory Dyn. Syst. 22 (2023) 86; arXiv:2206.05176), parametrize the positive steady states by the roots of a cubic, so there are at most three. They prove the number is even for R0 < 1 and odd for R0 > 1, and they show there is no backward bifurcation. They left open whether the count ever exceeds the minimum allowed by this parity. Nangue & Rendall, \"Backward bifurcations and multistationarity\" (arXiv:2505.12352, v3 Oct 2025; J. Math. Biol. 2026), settled the R0 < 1 case: there are parameters with exactly two positive steady states. For the R0 > 1 case (three positive steady states, two stable and one unstable) they write in Section 6 that whether this occurs for the hepatitis C model \"remains to be determined\". The model comes from Nangue, Kammegne Tcheugam, Kamdem Simo & Rendall, Int. J. Biomath. 15 (2022) 2250041.",
+  "references": [
+    "https://arxiv.org/abs/2505.12352",
+    "https://doi.org/10.1007/s00285-026-02495-y",
+    "https://arxiv.org/abs/2206.05176",
+    "https://arxiv.org/abs/2011.06085"
+  ],
+  "fields": [
+    "Diseases & Epidemiology",
+    "Dynamical Systems"
+  ],
+  "verify": "certified",
+  "verify_note": "For a yes: explicit rational parameters with R_0 > 1 and three isolated positive steady states, located in exact arithmetic (sign changes of the steady-state cubic, each root giving positive T, I and V); run.py re-checks every sign. For a no: a Lean proof that R_0 > 1 implies exactly one positive steady state.",
+  "quantity": "Yes/no: do positive parameters with $R_0>1$ and three positive steady states exist; for a yes, the certified number of positive steady states at the explicit rational parameters.",
+  "authors": [
+    "A. Nangue",
+    "A. D. Rendall"
+  ],
+  "proposer": "GuillaumeBAUD-coder",
+  "plain_statement": "Decide whether a model of hepatitis C inside the liver can settle at two different chronic infection levels."
+}

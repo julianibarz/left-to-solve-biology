@@ -1,0 +1,24 @@
+{
+  "id": "uniqueness-of-periodic-orbits-in-cyclic-attractors-of-genera-p-0055",
+  "title": "Uniqueness of periodic orbits in cyclic attractors of general Glass networks",
+  "statement": "Fix dimension $n \\ge 2$, positive decay rates $\\gamma = (\\gamma_0, \\dots, \\gamma_{n-1}) \\in (0,\\infty)^n$, threshold counts $m_i \\ge 1$, and strictly increasing thresholds $\\theta_{i,0} < \\dots < \\theta_{i,m_i-1}$ partitioning $\\mathbb{R}^n$ into open boxes $O_a = \\prod_{i=0}^{n-1} I_{i,a_i}$. Assign each box $a$ a regular focal point $\\phi(a) \\in \\mathbb{R}^n$ not lying on any threshold hyperplane. Inside $O_a$, trajectories obey\n$$\\dot{y}_i(t) = \\gamma_i\\bigl(\\phi_i(a) - y_i(t)\\bigr) = -\\gamma_i y_i(t) + \\Lambda_i(a), \\qquad \\Lambda_i(a) := \\gamma_i \\phi_i(a).$$\nA **cyclic attractor** $C$ of length $k \\ge 4$ is a simple cycle of distinct boxes $a^{(0)}, \\dots, a^{(k-1)}$ (indices mod $k$) where each step $r \\to r+1$ crosses a single threshold $\\tau_r$ along coordinate $j_r$ with unanimous flow: $\\phi_{j_r}(a^{(r)})$ lies strictly on the $a^{(r+1)}$-side of $\\tau_r$, and $\\phi_i(a^{(r)}) \\in I_{i,a^{(r)}_i}$ strictly for all $i \\neq j_r$. Letting $W_r$ be the open switching wall between $O_{a^{(r)}}$ and $O_{a^{(r+1)}}$, exact integration yields transit time $\\Delta t_r(x) = \\frac{1}{\\gamma_{j_r}}\\ln\\!\\left(\\frac{\\phi_{j_r}(a^{(r)}) - x_{j_r}}{\\phi_{j_r}(a^{(r)}) - \\tau_r}\\right) > 0$, wall-to-wall map $\\Phi_r(x)_i = \\phi_i(a^{(r)}) + (x_i - \\phi_i(a^{(r)})) e^{-\\gamma_i \\Delta t_r(x)}$, and $k$-step Poincaré return map $\\mathcal{P}_C := \\Phi_{k-1} \\circ \\dots \\circ \\Phi_0 : W_{k-1} \\to W_{k-1}$.\n\n**Question (Vo, 2023):** For every $n \\ge 2$, general Glass network $G$ with arbitrary positive decay rates $\\gamma_i > 0$ and unaligned focal points, and cyclic attractor $C$ of length $k \\ge 4$, does $C$ admit **at most one** proper periodic orbit—i.e., for all $x, y \\in W_{k-1}$, $\\mathcal{P}_C(x) = x \\wedge \\mathcal{P}_C(y) = y \\implies x = y$? Or does there exist an explicit network with unequal $\\gamma_i$ and unaligned focal points admitting at least two distinct fixed points $x \\neq y$ in $W_{k-1}$?\n\n**Why it matters.** Glass networks are canonical piecewise-linear ODE models of threshold-driven biological clocks and nutrient-sensing switches (including circadian feedback loops and mTORC1–AMPK–ULK1–FOXO autophagy circuits). Biological aging alters mRNA and protein degradation rates ($\\gamma_i$) asymmetrically across components; determining whether unequal decay rates can create birhythmicity (multiple coexisting periodic orbits) inside a single cyclic attractor establishes whether turnover asymmetry alone can trigger abrupt jumps in circadian or metabolic rhythms.",
+  "why_open": "In Periodic orbits in general Glass networks (arXiv:2311.11879, Nov 2023, p. 2), Huy K. Vo states verbatim: \"The hypothesis that in a cyclic attractor (of any decay rate, without alignment of focal points), there is at most one periodic orbit is still an open question.\" Under uniform decay rates ($\\gamma_i \\equiv 1$), Glass & Pasternack (1978), Edwards (2000), and Vo (2023) established uniqueness/dichotomy using projective (fractional-linear) Poincaré maps and Birkhoff–Hilbert cone contractions. For non-uniform decay rates, earlier uniqueness results (Snoussi 1989; Farcot & Gouzé 2009, Acta Biotheor. 57(4): 429–455) rely on focal-point alignment or specialized negative-feedback structures; without alignment, unequal decay rates introduce nonlinear powers $\\left(\\frac{\\phi_{j_r}-\\tau_r}{\\phi_{j_r}-x_{j_r}}\\right)^{\\gamma_i/\\gamma_{j_r}}$ that break projective linearity. Literature searches through 2026 confirm the question remains open.",
+  "references": [
+    "https://arxiv.org/abs/2311.11879",
+    "https://doi.org/10.48550/arXiv.2311.11879",
+    "https://doi.org/10.1016/S0167-2789%2800%2900130-5",
+    "https://doi.org/10.1007/BF02547797",
+    "https://doi.org/10.1007/s10441-009-9086-9"
+  ],
+  "fields": [
+    "Gene Regulatory Networks",
+    "Dynamical Systems"
+  ],
+  "verify": "lean",
+  "verify_note": "A complete Lean 4 proof of the statement or of its negation. A disproof gives an explicit network with rational focal points, thresholds and decay rates, a cyclic attractor, and two distinct fixed points of its return map whose existence is proved (for instance by a certified sign change or a Krawczyk test carried out in Lean). The case n = 2 or n = 3 alone is partial progress.",
+  "authors": [
+    "Huy K. Vo"
+  ],
+  "proposer": "GuillaumeBAUD-coder",
+  "plain_statement": "Decide whether a repeating pattern of on/off gene switches can hold two different rhythms at once."
+}

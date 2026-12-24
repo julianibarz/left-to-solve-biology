@@ -1,0 +1,24 @@
+{
+  "id": "minimum-complexity-of-a-non-separating-signed-digraph-richar-p-0068",
+  "title": "Minimum complexity of a non-separating signed digraph (Richard–Tonello Conjecture 2)",
+  "statement": "A Boolean network is f:{0,1}^n->{0,1}^n under asynchronous update. An attractor is a terminal SCC of the asynchronous state graph; [A] is its smallest enclosing subcube. Dynamics are non-separating if two distinct attractors A,B satisfy [A]∩[B]≠∅. Signed interaction graph: arc j->i sign + (resp -) if f_i increasing (resp decreasing) in x_j somewhere; both arcs may be present. A signed digraph is non-separating if some Boolean network with exactly that graph has non-separating dynamics. Cycle sign = product of arc signs, simple directed cycles.\n\nLet G be a strongly connected non-separating signed digraph on n≥3 vertices. Prove or refute that G has all of: (1) at least n+5 signed arcs; (2) at least seven directed cycles; (3) at least four positive cycles; (4) at least three negative cycles. Richard and Tonello give a construction attaining all four bounds simultaneously for every n≥3, so each bound is sharp if true. A counterexample to any one bound, with explicit realizing Boolean network, refutes that part.",
+  "why_open": "Explicit conjecture in Richard–Tonello (2023) §7. Paper proves weaker necessary conditions (multiple negative cycles; intersecting positive/negative feedback; positive feedback vertex number ≥2; extra motif when FVN=2) but not the four quantitative bounds. No resolution located as of Dec 2026. Arc bound has finite topological reduction: counterexample has excess r=m−n≤4, ≤8 vertices of degree≠1, kernel ≤8 vertices/12 arcs after suppressing unary chains — but suppression does not obviously preserve non-separation. That gap is the problem.",
+  "references": [
+    "https://arxiv.org/abs/2206.11651",
+    "https://arxiv.org/abs/2410.03976"
+  ],
+  "fields": [
+    "Gene Regulatory Networks",
+    "Dynamical Systems",
+    "Combinatorics"
+  ],
+  "verify": "certified",
+  "verify_note": "For a refutation of one bound: an explicit signed digraph, strongly connected, with a Boolean network having exactly that interaction graph and non-separating asynchronous dynamics; run.py recomputes the graph, the attractors, their subcubes and the counts of arcs and cycles. For a proof: a Lean proof; each of the four bounds is a separate result.",
+  "quantity": "Yes/no for each of the four bounds; for a no, the certified count (arcs minus $n$, cycles, positive cycles or negative cycles) of the explicit digraph. Partial: the largest $n_0$ for which all strongly connected signed digraphs on $n\\le n_0$ vertices are certified.",
+  "authors": [
+    "Adrien Richard",
+    "Elisa Tonello"
+  ],
+  "proposer": "GuillaumeBAUD-coder",
+  "plain_statement": "Find the smallest number of links and feedback loops a gene network needs before its long-term behaviours can overlap."
+}

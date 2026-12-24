@@ -1,0 +1,25 @@
+{
+  "id": "two-locus-selection-under-weak-selection-can-internal-sinks-p-0056",
+  "title": "Two-locus selection under weak selection: can internal sinks and sources outnumber saddles by two? (Pontz-Hofbauer-Bürger conjecture)",
+  "statement": "Two diallelic loci A and B; $p$ and $q$ are the frequencies of alleles $A_1$ and $B_1$. Let $W=(W_{ab})_{a,b=0}^{2}$ be a real genotype fitness matrix, where $a$ ($b$) counts the alleles $A_2$ ($B_2$) in the genotype, so that the double heterozygote has one fitness $W_{11}$ (no position effect). Under linkage equilibrium the mean fitness is\n$$\\bar m(p,q)=\\sum_{a,b=0}^{2}W_{ab}\\,\\phi_a(p)\\,\\phi_b(q),\\qquad \\phi_0(s)=s^2,\\ \\phi_1(s)=2s(1-s),\\ \\phi_2(s)=(1-s)^2,$$\nand the weak-selection limit of the two-locus selection–recombination model (Pontz–Hofbauer–Bürger, eq. 2.5) is\n$$\\dot p=\\tfrac12\\,p(1-p)\\,\\frac{\\partial\\bar m}{\\partial p},\\qquad \\dot q=\\tfrac12\\,q(1-q)\\,\\frac{\\partial\\bar m}{\\partial q}\\qquad\\text{on }[0,1]^2.$$\nAssume (H): all equilibria in $[0,1]^2$ are hyperbolic. Internal equilibria are the critical points of $\\bar m$ in $(0,1)^2$: sinks are its strict local maxima, sources its strict local minima, and the rest are saddles.\n\n**Conjecture.** Under (H),\n$$\\#\\{\\text{internal sinks}\\}+\\#\\{\\text{internal sources}\\}\\;\\le\\;\\#\\{\\text{internal saddles}\\}+1 .$$\nEquivalently (by Hofbauer's index theorem, the indices of all saturated equilibria sum to $+1$), the boundary index sum $\\delta$ is never $-1$. The authors proved $\\delta\\ne-2$, so the internal index sum is always at most 2; the conjecture says it is at most 1.\n\nSince $\\{\\phi_0,\\phi_1,\\phi_2\\}$ spans the polynomials of degree $\\le2$, a slightly stronger, purely algebraic form (it implies the conjecture, and any counterexample to the conjecture also refutes it) is: for every real polynomial $f(p,q)=\\sum_{i,j=0}^{2}c_{ij}p^iq^j$ whose critical points in $(0,1)^2$ are all nondegenerate, the number of local extrema in $(0,1)^2$ exceeds the number of saddles there by at most 1.\n\n**What settles it.** A certified computation refutes it: a rational $W$ satisfying (H), with all internal equilibria certified (for example by exact real-root isolation of the degree-$\\le5$ eliminant of $\\partial_p\\bar m=\\partial_q\\bar m=0$ and the sign of the Hessian determinant at each root), giving two more extrema than saddles. A Lean proof proves it.",
+  "why_open": "Pontz, Hofbauer and Bürger (J. Math. Biol. 2018) classified the possible boundary flows (42 classes) and showed that 185 of 190 potential extended boundary flows occur. The remaining five all have $\\delta=-1$ (boundary-flow classes $E^2_3C^0a$, $E^1_3C^1a$, $E^2_4C^1s$, $E^3_4C^0e$, $E^1_4C^2e$). They write: \"We could not exclude the boundary index sum δ = −1 for the cases ... However, we conjecture that δ = −1 does not occur\", and note that it would need \"the number of saddles in the interior is less than the total number of sinks and sources in the interior minus one. Despite extensive search no such equilibrium pattern could be found.\" No later paper settling it was found (search Dec 2026).\n\nA quick search of our own (150,000 random biquadratics plus 300 hill-climbing runs that push saddles out of the square) also never found an internal index sum above 1, so the conjecture is not trivially false.",
+  "references": [
+    "https://doi.org/10.1007/s00285-017-1140-7",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5754571/",
+    "https://doi.org/10.1216/rmjm/1181073059"
+  ],
+  "fields": [
+    "Population Genetics",
+    "Dynamical Systems"
+  ],
+  "verify": "certified",
+  "verify_note": "For a refutation: a rational matrix W satisfying (H), all internal equilibria isolated by exact real-root isolation, and the sign of the Hessian determinant at each root, with two more extrema than saddles; run.py redoes the isolation exactly. For a proof: a Lean proof of the inequality, or of its polynomial form.",
+  "quantity": "Yes/no: does the inequality hold for every fitness matrix satisfying (H); for a no, the certified value of #sinks + #sources - #saddles at the explicit rational matrix (2 refutes the conjecture).",
+  "authors": [
+    "M. Pontz",
+    "J. Hofbauer",
+    "R. Bürger"
+  ],
+  "proposer": "GuillaumeBAUD-coder",
+  "plain_statement": "Decide how many stable and unstable gene mixes a two-gene selection model can have compared with its saddle points."
+}

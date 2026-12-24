@@ -1,0 +1,24 @@
+{
+  "id": "do-stable-limit-cycles-appear-for-every-pattern-of-mutation-p-0043",
+  "title": "Do stable limit cycles appear for every pattern of mutation in the ALLD-TFT-ALLC replicator-mutator model? (Toupo-Rand-Strogatz conjecture)",
+  "statement": "Three strategies of the infinitely repeated Prisoner's Dilemma, ALLD, TFT and ALLC, have frequencies $x_1,x_2,x_3\\ge0$ with $x_1+x_2+x_3=1$. With payoffs $(T,R,P,S)=(5,3,1,0)$ and a complexity cost $c\\ge0$ for TFT, the fitnesses are\n$$f_1=x_1+x_2+5x_3,\\qquad f_2=(1-c)x_1+(3-c)(x_2+x_3),\\qquad f_3=3(x_2+x_3),$$\nand $\\varphi=x_1f_1+x_2f_2+x_3f_3$. The replicator–mutator equation is\n$$\\dot x_i=\\sum_{j=1}^3 x_jf_jQ_{ji}-x_i\\varphi,\\qquad i=1,2,3,$$\nwith $Q=I-\\mu M$, $0<\\mu\\le1$. A $3\\times3$ matrix $M\\neq0$ is *admissible* if $M_{ij}\\le0$ for $i\\ne j$, every row of $M$ sums to 0 and $M_{ii}\\le1$, so that $Q$ is non-negative and row-stochastic for all $\\mu\\in(0,1]$. The matrix $M$ is the \"pattern of mutation\" (e.g. only TFT→ALLC, or all six pathways at equal rate).\n\n**Conjecture.** For every admissible $M$ and every $\\varepsilon>0$ there is a non-empty open set $U\\subset(0,\\varepsilon)\\times(0,\\varepsilon)$ such that for every $(\\mu,c)\\in U$ the system has an asymptotically stable limit cycle in the interior of the simplex.\n\n**What settles it.** A Lean proof for all admissible $M$; or a disproof: an explicit admissible $M$ (rational entries) with a proof (Lean, computer-assisted allowed) that no asymptotically stable limit cycle exists for any $(\\mu,c)$ in some punctured neighbourhood of $(0,0)$ with $\\mu,c>0$. A rigorous, computer-assisted proof for a single pattern not yet covered (see below) would be partial progress.",
+  "why_open": "Without mutation the model has a line of neutrally stable equilibria (on the TFT–ALLC edge) and no limit cycles. Toupo, Rand and Strogatz (Int. J. Bifurcation and Chaos 2014) found stable limit cycles arbitrarily close to $(\\mu,c)=(0,0)$ for the six single-mutation patterns and for uniform global mutation, using analytic Hopf curves and numerical continuation (MATCONT). Section 3.5 of their paper states the conjecture for any pattern and adds: \"We have verified this conjecture informally for a handful of admissible mutation matrices M ... So it could well be false. But we suspect it is true.\" They suggest the key step is to show that a curve of homoclinic bifurcations always emanates from $(0,0)$. The companion Rock–Paper–Scissors study (Toupo and Strogatz, Phys. Rev. E 2015), motivated by this conjecture, proved the analogue only for mutation patterns that keep the symmetric interior equilibrium and wrote that the question for all patterns \"remains open\". No later proof or counterexample was found (search Dec 2026).",
+  "references": [
+    "https://doi.org/10.1142/S0218127414300353",
+    "https://arxiv.org/abs/1501.05715",
+    "https://doi.org/10.1103/PhysRevE.91.052907"
+  ],
+  "fields": [
+    "Evolutionary Game Theory",
+    "Dynamical Systems"
+  ],
+  "verify": "lean",
+  "verify_note": "A complete Lean 4 proof of the statement or of its negation. A proof covers every admissible matrix M. A disproof fixes one admissible M with rational entries and proves that no asymptotically stable limit cycle exists for any (mu, c) with mu, c > 0 in some neighbourhood of (0,0); computer assistance is allowed inside Lean. A proof for one mutation pattern not covered by the 2014 paper is partial progress.",
+  "authors": [
+    "D. F. P. Toupo",
+    "D. G. Rand",
+    "S. H. Strogatz"
+  ],
+  "proposer": "GuillaumeBAUD-coder",
+  "plain_statement": "Decide whether, in a model of cooperation, every pattern of rare mutation can produce lasting cycles of behaviour."
+}

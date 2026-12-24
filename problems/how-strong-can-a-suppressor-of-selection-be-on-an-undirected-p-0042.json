@@ -1,0 +1,25 @@
+{
+  "id": "how-strong-can-a-suppressor-of-selection-be-on-an-undirected-p-0042",
+  "title": "How strong can a suppressor of selection be on an undirected graph? (Birth-death Moran process)",
+  "statement": "In the Birth-death Moran process on a connected undirected graph $G$ with $n$ vertices, residents have fitness 1 and mutants fitness $r>0$. At each step a vertex is chosen with probability proportional to fitness, and a uniformly random neighbour adopts its type. One mutant is placed on a uniformly random vertex; $f_{G,r}$ is the probability that the mutants take over the whole graph. For the complete graph $f_{K_n,r}=\\frac{1-1/r}{1-1/r^n}$; a graph with smaller $f_{G,r}$ (for $r>1$) is a suppressor of selection.\n\nKnown for fixed $r>1$:\n- every sufficiently large connected undirected $G$ has $f_{G,r}\\ge e^{c_r(\\log n)^{1/3}}/n$ for some $c_r>0$ (Goldberg–Lapinskas–Richerby 2020, Thm. 2), so $f_{G,r}\\ge n^{-1+o(1)}$;\n- there is an infinite family $\\mathcal H$ of connected undirected graphs with $f_{H,r}\\le 10r^2|V(H)|^{-1/2}$ for all $r>1$ and all large $H\\in\\mathcal H$ (their Thm. 4); before that the best was $\\tilde O(n^{-1/4})$ (Giakkoupis);\n- for strongly connected *directed* graphs, $\\Theta(1/n)$ is attained (their Thm. 3).\n\nFor $r>1$ let\n$$\\gamma(r)=\\sup\\{\\gamma:\\ \\text{there are infinitely many connected undirected } G \\text{ with } f_{G,r}\\le |V(G)|^{-\\gamma}\\}.$$\nThen $1/2\\le\\gamma(r)\\le1$.\n\n**Question.** Determine $\\gamma(r)$. In particular: (a) is there, for some fixed $r>1$ and $\\varepsilon>0$, a family of connected undirected graphs with $f_{G,r}=O(n^{-1/2-\\varepsilon})$? or (b) does every connected undirected graph satisfy $f_{G,r}\\ge n^{-1/2-o(1)}$?\n\n**What settles it.** A Lean proof: a construction with a proved upper bound on $f_{G,r}$, or a general lower bound.",
+  "why_open": "Giakkoupis (arXiv 1611.01585) built the first strong undirected suppressor, $\\tilde O(n^{-1/4})$, and wrote that \"it is an open problem whether better suppressors than ours exist\". Goldberg, Lapinskas and Richerby (Random Structures & Algorithms 2020) proved the general lower bound above and remarked that \"there is a considerable gap\" between it and the known undirected suppressors; they narrowed the gap to $O(n^{-1/2})$ but did not close it. A search of later Moran-process work (2019–2026) found no stronger undirected suppressor and no matching lower bound. (For amplifiers the analogous question is settled: the best undirected extinction probability is $\\Theta(n^{-1/3})$.)",
+  "references": [
+    "https://doi.org/10.1002/rsa.20890",
+    "https://arxiv.org/abs/1804.02293",
+    "https://arxiv.org/abs/1611.01585"
+  ],
+  "fields": [
+    "Evolutionary Dynamics",
+    "Probability"
+  ],
+  "verify": "lean",
+  "verify_note": "A complete Lean 4 proof of the statement or of its negation. Either a family of connected undirected graphs with a proved upper bound f = O(n^(-1/2-epsilon)) for some fixed r > 1 and epsilon > 0, or a proof that every connected undirected graph satisfies f >= n^(-1/2-o(1)). Any proved improvement of 1/2 <= gamma(r) <= 1 at one end is partial progress.",
+  "authors": [
+    "G. Giakkoupis",
+    "L. A. Goldberg",
+    "J. Lapinskas",
+    "D. Richerby"
+  ],
+  "proposer": "GuillaumeBAUD-coder",
+  "plain_statement": "Find how strongly the shape of a population can weaken the advantage of a beneficial mutation."
+}

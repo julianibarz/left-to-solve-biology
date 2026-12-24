@@ -1,0 +1,23 @@
+{
+  "id": "strict-monotonicity-of-the-perron-frobenius-growth-rate-in-c-p-0052",
+  "title": "Strict Monotonicity of the Perron–Frobenius Growth Rate in Cellular Senescence and Asymmetric Rejuvenation",
+  "statement": "Fix an integer senescence threshold $n \\ge 2$ (where $\\{0, 1, \\dots, n - 1\\}$ are active, non-senescent biological ages measured by accumulated harmful protein count, and $n$ is the absorbing senescent state), a mother-cell damage retention probability $p \\in (0, 1)$, a constant per-cycle damage inflow $m \\in \\mathbb{N}$ with $1 \\le m \\le n - 1$, and a division-rate exponent $\\alpha \\ge 1$.\n\nDefine the binomial retention PMF $g$ and age-dependent cell division probability $b_i$ (Eq. (1.6) of Sagitov, Eriksson, and Cvijović, 2024) by\n$$g(k, j, p) := \\begin{cases} \\binom{k}{j}\\, p^j (1 - p)^{k - j}, & j \\le k, \\\\ 0, & j > k, \\end{cases} \\qquad b_i(n, \\alpha) := \\begin{cases} 1 - \\left(\\dfrac{i}{n}\\right)^\\alpha, & i \\le n, \\\\ 0, & i > n. \\end{cases}$$\n\nUnder constant per-cycle damage inflow $\\tau \\equiv m$ (Eq. (1.7)), consider the multitype Galton–Watson process on non-senescent types $\\{0, 1, \\dots, n - 1\\}$, whose $n \\times n$ nonnegative mean offspring matrix $\\mathbb{M}(n, m, p, \\alpha) = (M_{ij})_{0 \\le i, j \\le n - 1}$ has entries\n$$M_{ij} := \\begin{cases} \\bigl(1 - b_{i+m}(n, \\alpha)\\bigr)\\,\\mathbf{1}_{\\{j = i + m\\}} + b_{i+m}(n, \\alpha)\\bigl(g(i + m, j, p) + g(i + m, j, 1 - p)\\bigr), & \\text{if } i + m \\lt n \\text{ and } j \\le i + m, \\\\ 0, & \\text{otherwise.} \\end{cases}$$\nLet $r(n, m, p, \\alpha) := \\sup\\bigl\\{\\lambda \\in \\mathbb{R} \\mid \\det(\\lambda I - \\mathbb{M}(n, m, p, \\alpha)) = 0\\bigr\\}$ denote the Perron–Frobenius growth rate (spectral radius) of $\\mathbb{M}(n, m, p, \\alpha)$.\n\n**Open Conjecture (Remark following Proposition 7, Sagitov–Eriksson–Cvijović, 2024):**\n1. *(Strict monotonicity in damage inflow $m$)* For all $n \\ge 3$, $1 \\le m \\le n - 2$, $p \\in (0, 1)$, and $\\alpha \\ge 1$: $r(n, m + 1, p, \\alpha) \\lt r(n, m, p, \\alpha)$.\n2. *(Strict monotonicity in division exponent $\\alpha$)* For all $n \\ge 2$, $1 \\le m \\le n - 1$, $p \\in (0, 1)$, $\\alpha \\ge 1$, and $\\varepsilon > 0$: $r(n, m, p, \\alpha) \\lt r(n, m, p, \\alpha + \\varepsilon)$.\n\n**Why it matters.** Asymmetric damage segregation during cell division allows dividing lineages to rejuvenate daughters and resist replicative senescence. The Perron–Frobenius eigenvalue $r(n, m, p, \\alpha)$ is the Malthusian growth rate of the non-senescent lineage. Settling whether $r(n, m, p, \\alpha)$ is *strictly* monotone in damage inflow $m$ and senescence-curve sharpness $\\alpha$ determines whether interventions that lower proteotoxic load or delay arrest always yield a strict fitness gain, or whether flat parameter plateaus can trap lineages at unchanged growth rates.",
+  "why_open": "In Sagitov, Eriksson, and Cvijović (\"A multitype Galton-Watson model for rejuvenating cells\", arXiv:2402.07111v2, accepted in Branching Processes and Related Fields, Springer Lecture Notes in Statistics, ISBN 978-3-032-19505-0, 2026), Proposition 7 proves only the weak monotonicities $r(n, m, p, \\alpha) \\ge r(n, m + 1, p, \\alpha)$ and $r(n, m, p, \\alpha) \\le r(n, m, p, \\alpha + \\varepsilon)$ for $\\alpha \\ge 1$ (numerical sweeps confirm strict monotonicity persists across $0 < \\alpha < 1$ as well). The Remark immediately following Proposition 7 explicitly conjectures strict inequalities. Naive entrywise Perron–Frobenius comparison fails because increasing $\\alpha$ decreases the non-division diagonal-shift weight $((i+m)/n)^\\alpha$ on $j = i+m$, while shifting $m \\mapsto m+1$ alters row shifts and truncates the active block simultaneously. Literature searches through December 2026 confirm no proof or counterexample has been published.",
+  "references": [
+    "https://arxiv.org/abs/2402.07111",
+    "https://doi.org/10.48550/arXiv.2402.07111"
+  ],
+  "fields": [
+    "Population Dynamics",
+    "Probability"
+  ],
+  "verify": "lean",
+  "verify_note": "A complete Lean 4 proof of the statement or of its negation. The matrix is finite and explicit, so both parts are statements on its spectral radius: strict decrease in m for 1 <= m <= n-2, and strict increase in alpha for alpha >= 1. Each part proved or refuted is a result. A counterexample gives explicit n, m, p and alpha with the equality proved.",
+  "authors": [
+    "Serik Sagitov",
+    "Lotta Eriksson",
+    "Marija Cvijović"
+  ],
+  "proposer": "GuillaumeBAUD-coder",
+  "plain_statement": "Decide whether more damage per division always strictly slows the growth of a line of ageing cells in a published model."
+}

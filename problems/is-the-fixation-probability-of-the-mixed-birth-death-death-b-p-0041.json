@@ -1,0 +1,25 @@
+{
+  "id": "is-the-fixation-probability-of-the-mixed-birth-death-death-b-p-0041",
+  "title": "Is the fixation probability of the mixed Birth-death/death-Birth Moran process monotone in fitness and in the mutant set?",
+  "statement": "Let $G=(V,E)$ be a finite connected undirected graph with $n=|V|\\ge2$ and $\\lambda\\in[0,1]$. Each vertex holds a resident (fitness 1) or a mutant (fitness $r>0$); $S_t\\subseteq V$ is the set of mutants. Each step is, independently,\n- with probability $\\lambda$ a **Birth-death** step: pick $u\\in V$ with probability proportional to its fitness, pick a neighbour $v$ of $u$ uniformly at random, and give $v$ the type of $u$;\n- with probability $1-\\lambda$ a **death-Birth** step: pick $v\\in V$ uniformly at random, pick a neighbour $u$ of $v$ with probability proportional to fitness among the neighbours of $v$, and give $v$ the type of $u$.\n\nLet $\\mathrm{fp}^G_{\\lambda,r}(S)$ be the probability that the process started from $S_0=S$ ends with $S_t=V$ (fixation).\n\n**Conjecture.** For every such $G$, every $\\lambda\\in[0,1]$, all $S\\subseteq S'\\subseteq V$ and all $0\\lt r\\le r'$,\n$$\\mathrm{fp}^G_{\\lambda,r}(S)\\;\\le\\;\\mathrm{fp}^G_{\\lambda,r'}(S').$$\n(a) Monotonicity in $r$ (take $S=S'$). (b) Monotonicity in the mutant set (take $r=r'$).\n\nKnown: for pure Bd ($\\lambda=1$) and pure dB ($\\lambda=0$) the fixation probability is monotone in $r$. For every $\\lambda$, Brewster et al. prove $\\mathrm{fp}_{\\lambda,r}(S)\\ge\\mathrm{fp}_{\\lambda,1}(S)$ for $r\\ge1$ and $\\le$ for $r\\le1$ (their Theorem 2.4), i.e. comparison with the neutral case only.\n\n**What settles it.** A Lean proof; or a certified computation refuting it: an explicit graph, rational $\\lambda$, sets $S\\subseteq S'$ and rationals $r\\le r'$ with $\\mathrm{fp}_{\\lambda,r}(S)>\\mathrm{fp}_{\\lambda,r'}(S')$, where both values are computed exactly by solving the absorption linear system on the $2^n$ states in rational arithmetic.",
+  "why_open": "Brewster, Huang, Mitzenmacher and Nowak (arXiv 2511.18252, v3 Jan 2026, ITCS 2026) write: \"We believe that one could prove a stronger statement that the fixation probability is monotone in r and the current set S. While seemingly intuitive, there is actually some subtlety in proving it rigorously ... We leave proving the property for future work.\" Their Remark A.1 explains why: for Bd the known proof embeds the chain in continuous time with birth rates equal to fitness (Díaz, Goldberg, Richerby, Serna 2016), but in the mixed process the dB deaths run at a fixed rate, so that embedding no longer reproduces the discrete process, and rescaling the dB rate by total fitness breaks the monotone coupling again. No later proof was found (search Dec 2026).\n\nA quick exact check found no violation on random connected graphs with 4 and 5 vertices, $\\lambda\\in\\{0,\\tfrac14,\\tfrac12,\\tfrac34,1\\}$ and $r$ from 0.3 to 20, so the conjecture is not trivially false.",
+  "references": [
+    "https://arxiv.org/abs/2511.18252",
+    "https://doi.org/10.1002/rsa.20617"
+  ],
+  "fields": [
+    "Evolutionary Dynamics",
+    "Probability"
+  ],
+  "verify": "certified",
+  "verify_note": "For a refutation: an explicit connected graph, rational lambda, sets S within S' and rationals r <= r' for which run.py solves both absorption systems on the 2^n states in exact rational arithmetic and finds the inequality violated. For a proof: a Lean proof of the inequality for all graphs; part (a) or part (b) alone is partial progress.",
+  "quantity": "Yes/no: does the inequality hold for all graphs, mixtures, sets and fitness values; for a no, the exact positive value of $\\mathrm{fp}^G_{\\lambda,r}(S)-\\mathrm{fp}^G_{\\lambda,r'}(S')$ at the explicit counterexample.",
+  "authors": [
+    "D. A. Brewster",
+    "Y. Huang",
+    "M. Mitzenmacher",
+    "M. A. Nowak"
+  ],
+  "proposer": "GuillaumeBAUD-coder",
+  "plain_statement": "Decide whether fitter mutants, or more of them, always have a better chance to take over a structured population."
+}

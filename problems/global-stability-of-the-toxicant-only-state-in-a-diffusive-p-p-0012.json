@@ -1,0 +1,26 @@
+{
+  "id": "global-stability-of-the-toxicant-only-state-in-a-diffusive-p-p-0012",
+  "title": "Global stability of the toxicant-only state in a diffusive population–toxicant model with toxicant-taxis (Deng–Huang–Wang conjecture)",
+  "statement": "Let $\\Omega\\subset\\mathbb R^2$ be a bounded domain with smooth boundary. An aquatic population of density $u(x,t)$ lives in a habitat polluted by a toxicant of concentration $w(x,t)$. The toxicant is input at a constant rate $h>0$, and individuals move away from high toxicant concentrations (negative toxicant-taxis):\n\n$$u_t=d_1\\Delta u+\\chi\\nabla\\cdot(u\\nabla w)+u(r-mw)-au^2,\\qquad w_t=d_2\\Delta w+h-gw-buw\\quad\\text{in }\\Omega,$$\n\nwith homogeneous Neumann boundary conditions and nonnegative, nontrivial initial data in $W^{1,p}(\\Omega)$, $p>2$. All parameters $d_1,d_2,\\chi,r,m,a,b,g$ are positive. Global bounded classical solutions exist (Deng–Huang–Wang 2023, Theorem 2.1). The toxicant-only steady state is $(0,\\bar w)$ with $\\bar w=h/g$. Write $k=r/a$, $k_1=g/b$, $k_0=(\\sqrt2-1)k_1$ and\n$$h_1=\\frac{gr}{m},\\quad h_2=\\frac{(ag+br)^2}{4abm},\\quad h_3=\\frac{2agr+br^2}{am},\\quad \\hat h_1=\\frac{ag^2}{bm}.$$\nFor the kinetic ODE system ($d_1=d_2=\\chi=0$), $(0,\\bar w)$ is globally asymptotically stable exactly when either $k\\le k_1$ and $h>h_1$, or $k>k_1$ and $h>h_2$ (their Table 2.2); for $k>k_1$ and $h_1\\lt h\\lt h_2$ the ODE is bistable.\n\n**Conjecture.** For every $d_1,d_2,\\chi>0$ and every such $\\Omega$, $(0,\\bar w)$ is globally asymptotically stable for the PDE whenever it is for the ODE, i.e. whenever ($k\\le k_1$ and $h>h_1$) or ($k>k_1$ and $h>h_2$).\n\n**Known** (their Theorem 2.2(i)): this holds if $h>h_3$, or if $k\\lt k_0$ and $h>h_1$, or if $k_0\\le k\\lt k_1$ and $h_1\\lt h<\\hat h_1$. Hence the open cases are $k_0\\le k\\le k_1$ with $\\max(h_1,\\hat h_1)\\le h\\le h_3$ (and $h>h_1$), and $k>k_1$ with $h_2\\lt h\\le h_3$. A concrete instance: $r=a=b=g=m=1$ (so $k=k_1=1$, $h_1=h_2=1$, $h_3=3$), $h=2$, arbitrary $d_1,d_2,\\chi>0$.\n\n**Measurable outcome / what settles it:** a proof (Lean) of global asymptotic stability of $(0,\\bar w)$ in the open region (or in the concrete instance), or a counterexample: explicit parameters and a certified solution that does not converge to $(0,\\bar w)$, for instance a certified positive steady state.",
+  "why_open": "Deng, Huang & Wang (SIAM J. Appl. Math. 83 (2023) 2212–2236) write in their discussion: \"the global stability of the toxicant-only steady states (0, w) was proved only in the parameter regime h > h3 or (2.10) but remains open outside these regimes ... we conjecture that (0, w) will be globally asymptotically stable in the regions not shaded in Figure 2.1 and have to leave it open for future study.\" They also note that \"due to the technical obstacles\" their PDE results are less complete than those for the ODE. The precise region in the statement is our reading of their Table 2.2, Theorem 2.2 and Figure 2.1. Later papers by the same group leave the analogous intermediate-input cases open: Deng–Huang–Wang (Math. Biosci. 379, 2025, two competing species: \"Investigating the long-term dynamics ... with intermediate toxicant input rates presents a significant challenge and is left for future work\") and Jin–Lam–Wang (Calc. Var. PDE 2025, toxicant entering through the boundary, where the global dynamics \"remains open\" for intermediate lethality). No paper settling the conjecture was found (search Dec 2026).",
+  "references": [
+    "https://doi.org/10.1137/22M1510881",
+    "https://www.polyu.edu.hk/ama/profile/zawang/Deng-Huang-Wang-SIAP.pdf",
+    "https://doi.org/10.1016/j.mbs.2024.109341",
+    "https://doi.org/10.1007/s00526-025-03105-3"
+  ],
+  "fields": [
+    "Population Dynamics",
+    "Ecology",
+    "Dynamical Systems"
+  ],
+  "verify": "lean",
+  "verify_note": "A complete Lean 4 proof of the statement or of its negation. The concrete instance r = a = b = g = m = 1, h = 2, with arbitrary d_1, d_2, chi > 0 and an arbitrary bounded smooth planar domain, counts as a result; the full open region is the goal. A disproof gives explicit parameters and a solution that does not converge to (0, h/g), for instance a positive steady state whose existence is proved in Lean.",
+  "authors": [
+    "X. Deng",
+    "Q. Huang",
+    "Z.-A. Wang"
+  ],
+  "proposer": "GuillaumeBAUD-coder",
+  "plain_statement": "Decide whether a water population that flees a pollutant dies out exactly when a simpler model without movement says so."
+}

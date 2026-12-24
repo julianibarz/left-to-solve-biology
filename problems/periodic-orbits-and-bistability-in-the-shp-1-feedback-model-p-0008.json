@@ -1,0 +1,24 @@
+{
+  "id": "periodic-orbits-and-bistability-in-the-shp-1-feedback-model-p-0008",
+  "title": "Periodic orbits and bistability in the SHP-1 feedback model of early T cell activation (François et al. 2013; Rendall–Sontag 2017)",
+  "statement": "**System.** Fix an integer $N\\ge 1$ and positive constants $\\alpha,\\beta,\\gamma,\\varphi,b,\\kappa,\\nu,S_T,L,R$. In the agonist-only case of the François–Voisinne–Siggia–Altan-Bonnet–Vergassola model of T cell receptor (TCR) activation, the unknowns are the active phosphatase SHP-1, $S(t)$, and the TCR–agonist complexes $C_0,\\dots,C_N$ with $j$ phosphorylations. Write $\\Sigma=\\sum_{j=0}^N C_j$:\n\n$$\\dot S=\\alpha C_1(S_T-S)-\\beta S,$$\n$$\\dot C_0=\\kappa(L-\\Sigma)(R-\\Sigma)+(b+\\gamma S)C_1-(\\varphi+\\nu)C_0,$$\n$$\\dot C_j=\\varphi C_{j-1}+(b+\\gamma S)C_{j+1}-(\\varphi+b+\\gamma S+\\nu)C_j\\quad(1\\le j\\le N-1),$$\n$$\\dot C_N=\\varphi C_{N-1}-(b+\\gamma S+\\nu)C_N,$$\n\non the feasible region $0\\lt S\\lt S_T$, $C_j>0$, $\\Sigma<\\min(L,R)$, which is forward invariant. This is system (1)–(7) of Rendall & Sontag (2017) with the antagonist set to zero.\n\n**(a) Main question.** Do there exist $N$ and positive parameters for which this system has a non-constant periodic solution in the feasible region? It is settled either by a computer-assisted proof of a periodic orbit for explicit rational parameters (e.g. a certified Hopf bifurcation with certified nonzero first Lyapunov coefficient, or a certified fixed point of a Poincaré map), or by a proof that no periodic solution exists for any $N$ and parameters. The same question for the full agonist–antagonist system (complexes $D_0,\\dots,D_N$, ligand $L_2$, rate $\\nu_2$, eqs. (1)–(7) of Rendall–Sontag) is the natural extension.\n\n**(b) Warm-up.** For $N=3$ there are parameters with three positive steady states, and never more than three (Rendall–Sontag, Theorem 1). Prove that for some explicit positive rational parameters with $N=3$, two of the three positive steady states are asymptotically stable (bistability). For instance, take $\\alpha=\\beta=\\gamma=\\varphi=L=R=1$, $S_T=10$, $\\kappa=2\\cdot10^{-4}$, $\\nu=10^{-4}$ and $b>0$ small. A certificate would be interval enclosures of the steady states plus a Routh–Hurwitz check of the Jacobians in exact or interval arithmetic.\n\n**Measurable outcome:** existence or non-existence of sustained oscillations (and of bistability) of the activation level $C_N$.",
+  "why_open": "Rendall & Sontag (R. Soc. Open Sci. 4:170821, 2017; arXiv:1705.00149) proved that the model always has a positive steady state, that it has exactly one for N = 1, 2, that for N = 3 it can have three (never more), and that it shows damped oscillations. In their conclusions they write that the stability of the steady states was determined analytically only for N = 1 and for γ close to zero. Two stable steady states for N = 3 are seen only numerically. They ask explicitly: \"can there also be sustained oscillations (periodic solutions)?\" I found no later paper that answers either question (search of arXiv and the web for follow-up work on multistationarity and oscillations in the SHP-1 / adaptive-sorting TCR model, December 2026).",
+  "references": [
+    "https://arxiv.org/abs/1705.00149",
+    "https://doi.org/10.1098/rsos.170821",
+    "https://doi.org/10.1073/pnas.1300752110"
+  ],
+  "fields": [
+    "Systems Biology",
+    "Dynamical Systems"
+  ],
+  "verify": "certified",
+  "verify_note": "For a yes: run.py certifies a non-constant periodic orbit for explicit rational parameters, in interval arithmetic (a fixed point of a Poincare map, or a Hopf bifurcation with a certified nonzero first Lyapunov coefficient), and README.md gives the argument read by reviewers. A no is a proof, in Lean, that no periodic solution exists for any N and any positive parameters. Partial: the warm-up (b), a certified pair of stable steady states for N = 3.",
+  "quantity": "Yes/no: does a non-constant periodic solution exist for some N and positive parameters; for a yes, the certified period of the orbit at the explicit rational parameters. Partial: bistability for N = 3.",
+  "authors": [
+    "A. D. Rendall",
+    "E. D. Sontag"
+  ],
+  "proposer": "GuillaumeBAUD-coder",
+  "plain_statement": "Decide whether a published model of how immune T cells switch on can keep oscillating for ever."
+}
