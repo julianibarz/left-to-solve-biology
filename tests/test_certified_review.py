@@ -49,6 +49,8 @@ if a[:1] == ["api"] and any(x.endswith("/files") for x in a):
 elif a[:1] == ["api"] and any("/contents/" in x for x in a):
     name = next(x for x in a if "/contents/" in x).split("?")[0].rsplit("/", 1)[1]
     print(open(os.path.join(fx, "head-" + name)).read(), end="")
+elif a[:1] == ["api"] and any("/issues/12/events" in x for x in a):
+    print(open(os.path.join(fx, "moved.txt")).read(), end="")
 elif a[:1] == ["api"] and "/pulls/" in a[1]:
     print(open(os.path.join(fx, "pr.json")).read())
 elif a[:2] == ["run", "download"]:
@@ -62,8 +64,10 @@ else:
 script = step_script("Validate a proof or a reproducible certified computation")
 ok('CERTIFIED_REVIEW: ${{ vars.BIOLOGY_CERTIFIED_REVIEW }}' in open(WF, encoding="utf-8").read(), "the switch is a repository variable")
 BASE = "import json, sys; sys.path.insert(0, sys.argv[1] + '/tools'); import biology_verify as b; print(json.dumps(b.base_files(sys.argv[1], sys.argv[2])))"
-CASES = [(m, False) for m in ("", "human", "automatic", "Human", "humans", "automatc", " ")] + [("checked", False), ("checked", True), ("checked", "stale"), ("checked", "forged")]
+CASES = [(m, False) for m in ("", "human", "automatic", "Human", "humans", "automatc", " ")] + [("checked", False), ("checked", True), ("checked", "stale"), ("checked", "forged"), ("moved", False)]
 for mode, rederived in CASES:
+    # ("moved": the switch "automatic", on a pull request that once asked for another base branch)
+    moved, mode = mode == "moved", "automatic" if mode == "moved" else mode
     with tempfile.TemporaryDirectory() as tmp:
         work, fx, bin_ = (os.path.join(tmp, x) for x in ("work", "fx", "bin"))
         for d in (work, fx, bin_):
@@ -80,6 +84,7 @@ for mode, rederived in CASES:
                   open(os.path.join(fx, "pr.json"), "w"))
         names = ("run.py", "claim.json", "README.md") + (("object.json",) if mode == "checked" else ())
         open(os.path.join(fx, "files.tsv"), "w").write("".join(f"added\t{D}/{f}\t\n" for f in names))
+        open(os.path.join(fx, "moved.txt"), "w").write("40912777372\n" if moved else "")
         verdict = {"head_sha": SHA, "problem": CID, "contract": "certified", "dir": D, "author": "alice", "verdict": "reproducible", "checked": bool(rederived)}
         if rederived:
             verdict.update(checked_value="2", checked_cell="GC(4,3,2)", checked_side="lower",
@@ -100,6 +105,10 @@ for mode, rederived in CASES:
         p = subprocess.run(["bash", "-c", script], cwd=work, env=env, capture_output=True, text=True)
         ok(p.returncode == 0, f"decide runs (switch {mode!r})" + ("" if p.returncode == 0 else f": {(p.stdout + p.stderr)[-400:]}"))
         ticket = os.path.join(work, "ticket", "ticket.json")
+        if moved:
+            ok(not os.path.exists(ticket) and "ticket=1" not in open(out).read(), "a pull request whose base branch changed: no merge ticket")
+            ok("base branch" in open(os.path.join(work, "decision.txt")).read(), "a pull request whose base branch changed: the commit status says so")
+            continue
         if mode == "checked":
             if rederived == "stale":
                 ok(not os.path.exists(ticket) and "older problem file or checker" in open(os.path.join(work, "decision.txt")).read(),

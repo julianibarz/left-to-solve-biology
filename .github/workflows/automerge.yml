@@ -89,6 +89,13 @@ jobs:
                 and pr["base"]["ref"] == pr["base"]["repo"]["default_branch"] and 1 <= pr["changed_files"] <= 4)
           sys.exit(0 if ok else 1)
           PY
+          # the check runs the workflow of the branch the pull request asked for at that time: one that ever asked for
+          # another branch is a maintainer's (unreadable: this step fails, no ticket)
+          gh api --paginate "repos/$REPO/issues/$N/events?per_page=100" --jq '.[] | select(.event == "base_ref_changed") | .id' > moved.txt
+          if [ -s moved.txt ]; then
+            echo "pull request #$N changed its base branch: left for a maintainer"
+            echo "its base branch was changed: a maintainer reviews this, or open a new pull request against main" > decision.txt; exit 0
+          fi
           gh api --paginate "repos/$REPO/pulls/$N/files" --jq '.[] | [.status, .filename, (.previous_filename // "")] | @tsv' > files.tsv
           T=$(openssl rand -hex 16); echo "::stop-commands::$T"; cat files.tsv; echo "::$T::"
           # kind.txt: "proof <id> <path>" or "evidence <id> <folder>"; nothing printed = not for automerge
