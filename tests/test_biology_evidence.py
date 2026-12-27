@@ -106,6 +106,7 @@ ok(any("one folder" in x for x in ev.check(f6, "alice", pid, rd6)), "files of an
 f6b, rd6b = files({f"evidence/biology/{pid}/alice-1/run.py": "print(1)"})
 ok(any("one folder" in x for x in ev.check(f6b, "alice", pid, rd6b)), "the site's old evidence/biology/ prefix refused")
 ok(any("500 KB" in x for x in ev.check([(f"{D}/README.md", 600_000)], "alice", pid, None)), "size limit per file")
+ok(not any("500 KB" in x for x in ev.check([(f"{D}/object.json", 600_000)], "alice", pid, None)), "object.json is exempt from the per-file limit (a maintainer decides a larger object)")
 lid = LEANP["id"]
 f7, rd7 = files({f"Statements/{lid}.lean": "theorem t : True := by\n  sorry\n"})
 ok(ev.check(f7, "alice", lid, rd7) == [], "lean: a statement's body may be sorry")

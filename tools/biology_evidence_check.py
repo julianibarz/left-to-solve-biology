@@ -75,7 +75,8 @@ def check(files, author, pid, read=None, problem=None, statements_root=ROOT):
     total = sum(s for _, s in files)
     if total > MAX_TOTAL:
         errs.append(f"{total} bytes in all, more than {MAX_TOTAL // 1000} KB")
-    big = [p for p, s in files if s > MAX_FILE]
+    # object.json is exempt: a larger object goes to a maintainer (tools/biology_verify.py, exit 3); the 1 MB total stays
+    big = [p for p, s in files if s > MAX_FILE and os.path.basename(p) != "object.json"]
     if big:
         errs.append("files larger than 500 KB: " + ", ".join(big))
     texts = {}

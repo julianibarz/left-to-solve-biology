@@ -35,7 +35,7 @@ jobs:
       github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success' &&
       startsWith(github.event.workflow_run.path, '.github/workflows/check.yml')
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15  # (a checked result is re-derived here: 9 minutes at most)
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0 (the v4 tag on 9 Dec 2026)
         with:
@@ -59,7 +59,8 @@ jobs:
           # Repository variable (Settings > Secrets and variables > Actions > Variables): "human" leaves every certified
           # computation for a maintainer, even with a reproducible verdict (Lean proofs are not affected). "checked" merges
           # only those a trusted checker re-derived from their object (verdict "checked": true, tools/biology_verify.py).
-          # Unset, empty or "automatic": automatic. Any other value is treated as "human", so a typo never merges.
+          # "automatic": automatic. Unset, empty and any other value are treated as "human", so a missing or mistyped
+          # switch never merges.
           CERTIFIED_REVIEW: ${{ vars.BIOLOGY_CERTIFIED_REVIEW }}
         run: |
           set -euo pipefail
@@ -171,7 +172,7 @@ jobs:
                 and str(v.get("author", "")).lower() == pr["user"]["login"].lower())
           sys.exit(0 if ok else 1)
           PY
-            # Only unset, empty or "automatic" merges every reproducible computation; "checked" merges those a trusted
+            # Only "automatic" merges every reproducible computation; "checked" merges those a trusted
             # checker re-derived. "human", and any other value (a typo such as "Human" or "checkd"), leaves the computation
             # for a maintainer: a mistyped switch fails closed.
             if [ "${CERTIFIED_REVIEW:-}" = checked ] && ! python3 -I -c 'import json,sys; sys.exit(0 if json.load(open("verdict/verdict.json"))["checked"] is True else 1)' 2>/dev/null; then
@@ -179,6 +180,16 @@ jobs:
               echo "reproducible, but no trusted checker re-derived it; a maintainer merges it after reading run.py" > decision.txt; exit 0
             fi
             if [ "${CERTIFIED_REVIEW:-}" = checked ]; then
+              # Re-derived here, by main's verifier and main's checker, from the head's claim.json and object.json (read as
+              # data through the API, never run): the check's artifact is not trusted for the value. 9 minutes at most.
+              mkdir rederive
+              for F in claim.json object.json; do
+                gh api -H "Accept: application/vnd.github.raw+json" "repos/$REPO/contents/$WHAT/$F?ref=$SHA" > "rederive/$F" \
+                  || { echo "could not read $WHAT/$F at $SHA: left for a maintainer"; echo "not re-derived here: $F could not be read" > decision.txt; exit 0; }
+              done
+              VRC=0; timeout -k 10 540 python3 -I tools/biology_verify.py rederive "problems/$ID.json" --out rederived.json > rederive.txt 2>&1 || VRC=$?
+              cat rederive.txt
+              [ "$VRC" = 0 ] || { echo "main's checker did not verify this head (exit $VRC): left for a maintainer"; echo "not re-derived by main's checker: $(head -c 90 rederive.txt)" > decision.txt; exit 0; }
               # the re-derived value must still beat what main holds for its cell (again when the writer merges: the ticket
               # carries it). main's tree is this checkout's HEAD; evidence/ is read from git, not from the sparse checkout.
               python3 -I - "$ID" > checked.json <<'PY' || { echo "not merged automatically: $(cat why.txt 2>/dev/null)"; cp why.txt decision.txt; exit 0; }
@@ -186,10 +197,14 @@ jobs:
           sys.path.insert(0, "tools")
           import biology_verify
           v = json.load(open("verdict/verdict.json", encoding="utf-8"))
-          c = {"value": v["checked_value"], "cell": v["checked_cell"], "side": v["checked_side"], "base": v.get("checked_base")}
+          r = json.load(open("rederived.json", encoding="utf-8"))   # written just now by main's tools/biology_verify.py
+          c = {"value": r["value"], "cell": r["cell"], "side": r["side"], "base": r["base"]}
+          # and the check's verdict must say the same (else something differs between the two runs: a maintainer looks)
+          if (v.get("checked_value"), v.get("checked_cell"), v.get("checked_side")) != (c["value"], c["cell"], c["side"]):
+              open("why.txt", "w").write("the check and main's re-derivation disagree: left for a maintainer"[:130]); sys.exit(1)
           # checked with the files main has now: the problem (its target), its checker, the verifier and biology_claim.py
           base = biology_verify.base_files(".", sys.argv[1])
-          if v.get("checked_base") != base or None in base.values():
+          if v.get("checked_base") != base or c["base"] != base or None in base.values():
               open("why.txt", "w").write("checked against an older problem file or checker: re-run the check"[:130]); sys.exit(1)
           try:
               held = biology_verify.main_claims(".", "HEAD", sys.argv[1])
@@ -202,8 +217,8 @@ jobs:
           print(json.dumps(c))
           PY
             fi
-            if [ -n "${CERTIFIED_REVIEW:-}" ] && [ "$CERTIFIED_REVIEW" != automatic ] && [ "$CERTIFIED_REVIEW" != checked ]; then
-              if [ "$CERTIFIED_REVIEW" != human ]; then
+            if [ "${CERTIFIED_REVIEW:-}" != automatic ] && [ "${CERTIFIED_REVIEW:-}" != checked ]; then
+              if [ -n "${CERTIFIED_REVIEW:-}" ] && [ "$CERTIFIED_REVIEW" != human ]; then
                 echo "BIOLOGY_CERTIFIED_REVIEW has the unknown value '${CERTIFIED_REVIEW:0:40}': treated as \"human\""
               fi
               echo "certified computations are reviewed by a maintainer before merging (BIOLOGY_CERTIFIED_REVIEW=human): left for a maintainer"
