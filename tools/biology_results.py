@@ -191,7 +191,8 @@ def scan(root):
 
 
 def merge(old, new):
-    """New entries, with the maintainers' edits of the old ones kept (matched by path); hand-recorded entries kept."""
+    """New entries, with the maintainers' edits of the old ones kept (matched by path); hand-recorded entries kept.
+    Sorted by filing order (filing_order); each row's "date" stays the day it was merged."""
     by_path = {r["path"]: r for r in old if isinstance(r, dict) and isinstance(r.get("path"), str)}
     out = []
     for e in new:
@@ -210,8 +211,16 @@ def merge(old, new):
         out.append(e)
     manual = [r for r in old if isinstance(r, dict) and not isinstance(r.get("path"), str)]
     rows = manual + out
-    rows.sort(key=lambda r: (str(r.get("date", "")), str(r.get("problem", "")), str(r.get("path", ""))))
+    rows.sort(key=filing_order)
     return rows
+
+
+def filing_order(r):
+    """Rows in the order their pull requests were filed (the pull request number), not merged: a result merged late
+    never moves ahead of an earlier one. Rows without a pull request (0, or none recorded by hand) come last, by date."""
+    pr = r.get("pr")
+    filed = pr if isinstance(pr, int) and not isinstance(pr, bool) and pr > 0 else None
+    return (filed is None, filed or 0, str(r.get("date", "")), str(r.get("problem", "")), str(r.get("path", "")))
 
 
 def render(root):

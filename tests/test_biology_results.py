@@ -73,7 +73,7 @@ with tempfile.TemporaryDirectory() as d:
     data = json.loads(br.render(d))
     rows = data["results"]
     paths = [r.get("path") for r in rows]
-    ok(paths == [None, f"{D}/", f"proofs/{LID}.lean"], f"one entry per contribution, sorted by date (got {paths})")
+    ok(paths == [None, f"{D}/", f"proofs/{LID}.lean"], f"one entry per contribution, in filing order (got {paths})")
     c = rows[1]
     ok(c["problem"] == CID and c["verify"] == "certified" and c["outcome"] == "certified" and c["by"] == ["alice"] and c["pr"] == 12
        and c["date"] == "2026-12-02" and c["agent"] == "claude-code" and c["model"] == "claude-opus-5-5", "certified entry: contract, author, pr, date, agent, model")
@@ -94,6 +94,14 @@ with tempfile.TemporaryDirectory() as d:
     again = json.loads(br.render(d))["results"]
     ok(again[2].get("signed_off") is True and again[2]["summary"] == "EXAMPLE maintainer summary", "signed_off and summary kept")
     ok(again[1]["outcome"] == "certified", "an outcome the contract does not allow is not kept")
+
+    # filing order, not merge order: a pull request filed earlier but merged later still comes first
+    rows_fo = br.merge([{"problem": CID, "pr": 3, "date": "2026-12-09", "summary": "EXAMPLE by hand"}],
+                       [{"problem": CID, "pr": 12, "date": "2026-12-01", "path": "a/"}, {"problem": CID, "pr": 9, "date": "2026-12-05", "path": "b/"},
+                        {"problem": CID, "pr": 0, "date": "2026-11-30", "path": "c/"}, {"problem": LID, "pr": 9, "date": "2026-12-05", "path": "d/"}])
+    ok([(r["pr"], r.get("path")) for r in rows_fo] == [(3, None), (9, "b/"), (9, "d/"), (12, "a/"), (0, "c/")],
+       f"sorted by pull request number (filing order), no pull request last (got {[(r['pr'], r.get('path')) for r in rows_fo]})")
+    ok(rows_fo[3]["date"] == "2026-12-01", "the date shown stays the merge date")
 
     # one git log for every path (History) gives what one git log per path (commit_of) gives, merge commits included
     git("checkout", "-q", "-b", "side", "HEAD~2")
